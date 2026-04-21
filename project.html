@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yelin Lee — Project</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Project page overrides ── */
+    body {
+      transition: background-color 0.6s ease;
+    }
+
+    .proj-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      color: var(--caption);
+      text-decoration: none;
+      padding: 24px 24px 0;
+      cursor: pointer;
+    }
+    .proj-back:hover { color: var(--text); }
+
+    /* ── 2-col info ── */
+    .proj-info {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 48px;
+      padding: 32px 24px 48px;
+    }
+
+    .proj-meta h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-family: inherit;
+    }
+
+    .proj-meta-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--caption);
+      letter-spacing: -0.02em;
+      line-height: 2;
+    }
+
+    .proj-desc {
+      font-size: 12px;
+      line-height: 1.8;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      padding-top: 4px;
+    }
+
+    .proj-desc a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    /* ── Image viewer ── */
+    .proj-viewer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 24px 64px;
+    }
+
+    /* arrows sit above the image */
+    .proj-arrows {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .proj-arrows button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      font-family: inherit;
+      letter-spacing: -0.02em;
+      color: var(--caption);
+      padding: 0;
+      line-height: 1;
+    }
+    .proj-arrows button:hover { color: var(--text); }
+    .proj-arrows button:disabled { opacity: 0.2; cursor: default; }
+
+    .proj-counter {
+      font-size: 11px;
+      letter-spacing: -0.02em;
+      color: var(--caption);
+      align-self: center;
+    }
+
+    .proj-img-wrap {
+      width: 65%;
+      max-width: 900px;
+    }
+
+    .proj-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .proj-info { grid-template-columns: 1fr; gap: 24px; }
+      .proj-img-wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="proj-back" href="javascript:history.back()">← back</a>
+
+  <div class="proj-info">
+    <div class="proj-meta">
+      <h1 id="proj-title"></h1>
+      <ul class="proj-meta-list" id="proj-meta-list"></ul>
+    </div>
+    <p class="proj-desc" id="proj-desc"></p>
+  </div>
+
+  <div class="proj-viewer">
+    <div class="proj-arrows">
+      <button id="btn-prev" onclick="navigate(-1)">←</button>
+      <span class="proj-counter" id="counter"></span>
+      <button id="btn-next" onclick="navigate(1)">→</button>
+    </div>
+    <div class="proj-img-wrap">
+      <img id="main-img" src="" alt="" crossorigin="anonymous" />
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.umd.js"></script>
+  <script>
+    // ── Project data ──────────────────────────────────────────────
+    const allProjects = {
+      "illus-1": {
+        title: "Webzine VIEW 79",
+        year: 2026,
+        media: "Digital illustration",
+        desc: "웹진 비유 79호 일러스트레이션.",
+        images: [
+          "images/illus/2026/04-Webzine VIEW79-1.jpg",
+          "images/illus/2026/04-Webzine VIEW79-2.jpg",
+          "images/illus/2026/04-Webzine VIEW79-3.jpg",
+        ]
+      },
+      "illus-2": {
+        title: "Webzine VIEW 79",
+        year: 2026,
+        media: "Digital illustration",
+        desc: "웹진 비유 79호 일러스트레이션.",
+        images: [
+          "images/illus/2026/04-Webzine VIEW79-1.jpg",
+          "images/illus/2026/04-Webzine VIEW79-2.jpg",
+          "images/illus/2026/04-Webzine VIEW79-3.jpg",
+        ]
+      },
+      "illus-3": {
+        title: "Webzine VIEW 79",
+        year: 2026,
+        media: "Digital illustration",
+        desc: "웹진 비유 79호 일러스트레이션.",
+        images: [
+          "images/illus/2026/04-Webzine VIEW79-1.jpg",
+          "images/illus/2026/04-Webzine VIEW79-2.jpg",
+          "images/illus/2026/04-Webzine VIEW79-3.jpg",
+        ]
+      },
+      "illus-4": {
+        title: "Webzine VIEW 78",
+        year: 2026,
+        media: "Digital illustration",
+        desc: "웹진 비유 78호 일러스트레이션.",
+        images: [
+          "images/illus/2026/02-Webzine VIEW78-1.png",
+          "images/illus/2026/02-Webzine VIEW78-2.png",
+          "images/illus/2026/02-Webzine VIEW78-3.png",
+        ]
+      },
+      "illus-5": {
+        title: "Webzine VIEW 78",
+        year: 2026,
+        media: "Digital illustration",
+        desc: "웹진 비유 78호 일러스트레이션.",
+        images: [
+          "images/illus/2026/02-Webzine VIEW78-1.png",
+          "images/illus/2026/02-Webzine VIEW78-2.png",
+          "images/illus/2026/02-Webzine VIEW78-3.png",
+        ]
+      },
+      "illus-6": {
+        title: "Webzine VIEW 78",
+        year: 2026,
+        media: "Digital illustration",
+        desc: "웹진 비유 78호 일러스트레이션.",
+        images: [
+          "images/illus/2026/02-Webzine VIEW78-1.png",
+          "images/illus/2026/02-Webzine VIEW78-2.png",
+          "images/illus/2026/02-Webzine VIEW78-3.png",
+        ]
+      },
+    };
+
+    // ── Init ──────────────────────────────────────────────────────
+    const params      = new URLSearchParams(window.location.search);
+    const id          = params.get("id") || "";
+    const thumbImg    = params.get("img") || "";
+    const project     = allProjects[id];
+
+    let current = 0;
+
+    if (project) {
+      document.title = `Yelin Lee — ${project.title}`;
+      document.getElementById("proj-title").textContent = project.title;
+      document.getElementById("proj-desc").innerHTML   = project.desc;
+
+      const metaList = document.getElementById("proj-meta-list");
+      const metaItems = [project.year, project.media].filter(Boolean);
+      metaItems.forEach(val => {
+        const li = document.createElement("li");
+        li.textContent = val;
+        metaList.appendChild(li);
+      });
+
+      // start on the thumbnail that was clicked
+      if (thumbImg) {
+        const idx = project.images.indexOf(thumbImg);
+        showImage(idx >= 0 ? idx : 0);
+      } else {
+        showImage(0);
+      }
+    }
+
+    function showImage(index) {
+      const images = project.images;
+      current = Math.max(0, Math.min(index, images.length - 1));
+
+      const img = document.getElementById("main-img");
+      img.src = images[current];
+      img.alt = project.title;
+
+      document.getElementById("counter").textContent =
+        images.length > 1 ? `${current + 1} / ${images.length}` : "";
+      document.getElementById("btn-prev").disabled = current === 0;
+      document.getElementById("btn-next").disabled = current === images.length - 1;
+
+      // hide arrows when only one image
+      document.querySelector(".proj-arrows").style.display =
+        images.length > 1 ? "flex" : "none";
+
+      applyBgColor(img);
+    }
+
+    function navigate(dir) { showImage(current + dir); }
+
+    // ── Color Thief background ────────────────────────────────────
+    function applyBgColor(img) {
+      const apply = () => {
+        try {
+          const ct = new ColorThief();
+          const [r, g, b] = ct.getColor(img);
+          // convert to HSL and pin lightness at 95% for always-light pastel
+          const [h, s] = rgbToHsl(r, g, b);
+          document.body.style.backgroundColor = `hsl(${h},${Math.round(s * 0.5 * 100)}%,95%)`;
+        } catch (e) {
+          document.body.style.backgroundColor = "#ffffff";
+        }
+      };
+      if (img.complete && img.naturalWidth) apply();
+      else img.addEventListener("load", apply, { once: true });
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+      if (max === min) { h = s = 0; }
+      else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+          case g: h = ((b - r) / d + 2) / 6; break;
+          case b: h = ((r - g) / d + 4) / 6; break;
+        }
+      }
+      return [Math.round(h * 360), s, l];
+    }
+  </script>
+</body>
+</html>

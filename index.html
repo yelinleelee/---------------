@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yelin Lee</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-illus">
+
+  <nav class="nav">
+    <a href="art.html" class="nav-left">Art</a>
+    <span class="nav-center">Yelin Lee</span>
+    <a href="index.html" class="nav-right nav-active">Illustration</a>
+  </nav>
+
+  <main class="grid" id="grid">
+    <!-- Projects injected by JS -->
+  </main>
+
+  <script>
+    const projects = [
+      { title: "Webzine VIEW 79", year: 2026, img: "images/illus/2026/04-Webzine VIEW79-1.jpg", ph: { color: "#d4c5b0", h: 320 } },
+      { title: "Webzine VIEW 79", year: 2026, img: "images/illus/2026/04-Webzine VIEW79-2.jpg", ph: { color: "#bfb6a8", h: 300 } },
+      { title: "Webzine VIEW 79", year: 2026, img: "images/illus/2026/04-Webzine VIEW79-3.jpg", ph: { color: "#c8bfb2", h: 360 } },
+      { title: "Webzine VIEW 78", year: 2026, img: "images/illus/2026/02-Webzine VIEW78-1.png", ph: { color: "#d8d0c4", h: 300 } },
+      { title: "Webzine VIEW 78", year: 2026, img: "images/illus/2026/02-Webzine VIEW78-2.png", ph: { color: "#ccc3b6", h: 320 } },
+      { title: "Webzine VIEW 78", year: 2026, img: "images/illus/2026/02-Webzine VIEW78-3.png", ph: { color: "#c2b9ac", h: 340 } },
+    ];
+
+    const grid = document.getElementById("grid");
+    projects.forEach((p, i) => {
+      const item = document.createElement("a");
+      item.className = "item";
+      item.href = `project.html?id=illus-${i + 1}&img=${encodeURIComponent(p.img)}`;
+
+      const wrap = document.createElement("div");
+      wrap.className = "item-img-wrap";
+
+      const img = document.createElement("img");
+      img.alt = p.title;
+      img.loading = "lazy";
+      const showPlaceholder = () => {
+        img.remove();
+        wrap.classList.add("placeholder");
+        wrap.style.background = p.ph.color;
+        wrap.style.height = p.ph.h + "px";
+      };
+      if (!p.img) { showPlaceholder(); }
+      else {
+        img.src = p.img;
+        img.onerror = showPlaceholder;
+        wrap.appendChild(img);
+      }
+      item.appendChild(wrap);
+      item.insertAdjacentHTML("beforeend", `<p class="caption">${p.title} — ${p.year}</p>`);
+      grid.appendChild(item);
+    });
+  </script>
+</body>
+</html>

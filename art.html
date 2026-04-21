@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yelin Lee — Art</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-art">
+
+  <nav class="nav">
+    <a href="art.html" class="nav-left nav-active">Art</a>
+    <span class="nav-center">Yelin Lee</span>
+    <a href="index.html" class="nav-right">Illustration</a>
+  </nav>
+
+  <main class="grid" id="grid">
+    <!-- Projects injected by JS -->
+  </main>
+
+  <script>
+    const projects = [
+      { title: "Painting One",   year: 2025, img: "images/art/01.jpg", ph: { color: "#c9bfb4", h: 340 } },
+      { title: "Painting Two",   year: 2025, img: "images/art/02.jpg", ph: { color: "#d1c8bc", h: 260 } },
+      { title: "Painting Three", year: 2024, img: "images/art/03.jpg", ph: { color: "#bfb6aa", h: 300 } },
+      { title: "Painting Four",  year: 2024, img: "images/art/04.jpg", ph: { color: "#d6cec2", h: 380 } },
+      { title: "Painting Five",  year: 2024, img: "images/art/05.jpg", ph: { color: "#c4bbb0", h: 240 } },
+      { title: "Painting Six",   year: 2023, img: "images/art/06.jpg", ph: { color: "#ccc3b8", h: 320 } },
+      { title: "Painting Seven", year: 2023, img: "images/art/07.jpg", ph: { color: "#b8afa4", h: 280 } },
+      { title: "Painting Eight", year: 2022, img: "images/art/08.jpg", ph: { color: "#d3cbbe", h: 350 } },
+    ];
+
+    const grid = document.getElementById("grid");
+    projects.forEach((p, i) => {
+      const item = document.createElement("a");
+      item.className = "item";
+      item.href = `project.html?id=art-${i + 1}`;
+
+      const wrap = document.createElement("div");
+      wrap.className = "item-img-wrap";
+
+      const img = document.createElement("img");
+      img.alt = p.title;
+      img.loading = "lazy";
+      const showPlaceholder = () => {
+        img.remove();
+        wrap.classList.add("placeholder");
+        wrap.style.background = p.ph.color;
+        wrap.style.height = p.ph.h + "px";
+      };
+      if (!p.img) { showPlaceholder(); }
+      else {
+        img.src = p.img;
+        img.onerror = showPlaceholder;
+        wrap.appendChild(img);
+      }
+      item.appendChild(wrap);
+      item.insertAdjacentHTML("beforeend", `<p class="caption">${p.title} — ${p.year}</p>`);
+      grid.appendChild(item);
+    });
+  </script>
+</body>
+</html>
